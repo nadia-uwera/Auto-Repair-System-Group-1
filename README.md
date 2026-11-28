@@ -1,90 +1,11 @@
-# Auto Service Management System
+# App Access and user credentials
+Web Application Address: http://35.157.150.158:8000/
 
-A Docker-reproducible FastAPI and PostgreSQL web application for managing an auto repair shop.
+## User Credentials
+### Admin
+Username: admin
+Password: Admin25490!
 
-## Tech stack
-
-- Python 3.12
-- FastAPI and Jinja2
-- PostgreSQL 16
-- psycopg 3 connection pool
-- bcrypt password hashing
-- Docker Compose
-
-## Run with Docker (official)
-
-No `.env` file is needed.
-
-```bash
-docker compose up --build
-```
-
-Open http://localhost:8000.
-
-Reset the database and seed data from `db/init.sql`:
-
-```bash
-docker compose down -v
-docker compose up --build
-```
-
-## Test accounts
-
-| Username | Password | Role | Permissions |
-|---|---|---|---|
-| `admin` | `Admin123!` | admin | Full CRUD, including deletes, employees, spare parts and app users |
-| `user` | `User123!` | user | Create and update; view all; no delete; spare parts and employees are view-only |
-
-## Run without Docker
-
-1. Create and activate a virtual environment.
-2. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
-3. Copy `.env.example` to `.env` and set `DATABASE_URL` to a hosted PostgreSQL database.
-4. Load the schema manually:
-   ```bash
-   psql "$DATABASE_URL" -f db/init.sql
-   ```
-5. Start the app:
-   ```bash
-   uvicorn app.main:app --reload
-   ```
-
-Open http://localhost:8000.
-
-## Configuration
-
-The app reads `DATABASE_URL`, `SECRET_KEY`, `PORT`, and `SEED_DEMO_USERS` from environment variables and optionally from a local `.env`.
-
-- Docker Compose supplies all required values automatically.
-- Hosted PostgreSQL URLs should include `?sslmode=require`.
-- `.env` is excluded from Docker and Git.
-
-## Project structure
-
-```text
-app/
-  main.py
-  config.py
-  db.py
-  auth.py
-  routers/
-  templates/
-  static/
-db/init.sql
-docker-compose.yml
-Dockerfile
-requirements.txt
-```
-
-## Linux VM deployment
-
-Install Docker and Docker Compose, clone the repository, and run:
-
-```bash
-docker compose up -d --build
-```
-
-Open port `8000` in the VM firewall or cloud security group.
+### User 
+Username: user
+Password: 12345678
