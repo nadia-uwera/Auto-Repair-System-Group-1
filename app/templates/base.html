@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Auto Service{% endblock %}</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body class="{% if user %}admin-layout{% endif %}">
+  {% if user %}
+  <aside class="sidebar">
+    <a class="brand" href="/">
+      <span class="brand-mark">AS</span>
+      <span class="brand-copy"><strong>Auto Service</strong><small>Management system</small></span>
+    </a>
+    <div class="sidebar-caption">WORKSPACE</div>
+    <nav class="sidebar-nav" aria-label="Main navigation">
+      <a class="sidebar-link {% if request.url.path == '/' %}active{% endif %}" href="/">
+        <span class="sidebar-icon">⌂</span><span>Dashboard</span>
+      </a>
+      <a class="sidebar-link {% if request.url.path.startswith('/customers') %}active{% endif %}" href="/customers">
+        <span class="sidebar-icon">◉</span><span>Customers</span>
+      </a>
+      <a class="sidebar-link {% if request.url.path.startswith('/vehicles') %}active{% endif %}" href="/vehicles">
+        <span class="sidebar-icon">▣</span><span>Vehicles</span>
+      </a>
+      <a class="sidebar-link {% if request.url.path.startswith('/appointments') %}active{% endif %}" href="/appointments">
+        <span class="sidebar-icon">◷</span><span>Appointments</span>
+      </a>
+      <a class="sidebar-link {% if request.url.path.startswith('/repairs') %}active{% endif %}" href="/repairs">
+        <span class="sidebar-icon">⚒</span><span>Repairs</span>
+      </a>
+      <a class="sidebar-link {% if request.url.path.startswith('/parts') %}active{% endif %}" href="/parts">
+        <span class="sidebar-icon">⬡</span><span>Spare parts</span>
+      </a>
+      <div class="sidebar-caption">BUSINESS</div>
+      <a class="sidebar-link {% if request.url.path.startswith('/invoices') %}active{% endif %}" href="/invoices">
+        <span class="sidebar-icon">▤</span><span>Invoices</span>
+      </a>
+      <a class="sidebar-link {% if request.url.path.startswith('/employees') %}active{% endif %}" href="/employees">
+        <span class="sidebar-icon">♙</span><span>Employees</span>
+      </a>
+      <a class="sidebar-link {% if request.url.path.startswith('/reports') %}active{% endif %}" href="/reports">
+        <span class="sidebar-icon">▥</span><span>Reports</span>
+      </a>
+      {% if user.role == 'admin' %}
+      <div class="sidebar-caption">ADMINISTRATION</div>
+      <a class="sidebar-link {% if request.url.path.startswith('/users') %}active{% endif %}" href="/users">
+        <span class="sidebar-icon">⚙</span><span>App users</span>
+      </a>
+      {% endif %}
+    </nav>
+    <div class="sidebar-footer">
+      <form method="post" action="/logout">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <button class="sidebar-logout-button" type="submit"><span aria-hidden="true">↪</span> Log out</button>
+      </form>
+    </div>
+  </aside>
+  <div class="admin-main">
+    <header class="admin-topbar">
+      <div>
+        <span class="topbar-eyebrow">AUTO SERVICE MANAGEMENT</span>
+        <strong>{% block page_heading %}
+          {% if request.url.path == '/' %}Dashboard
+          {% elif request.url.path.startswith('/customers') %}Customers
+          {% elif request.url.path.startswith('/vehicles') %}Vehicles
+          {% elif request.url.path.startswith('/appointments') %}Appointments
+          {% elif request.url.path.startswith('/repairs') %}Repairs
+          {% elif request.url.path.startswith('/parts') %}Spare parts
+          {% elif request.url.path.startswith('/invoices') %}Invoices
+          {% elif request.url.path.startswith('/employees') %}Employees
+          {% elif request.url.path.startswith('/reports') %}Reports
+          {% elif request.url.path.startswith('/users') %}App users
+          {% elif request.url.path.startswith('/profile') %}Profile
+          {% else %}Workshop{% endif %}
+        {% endblock %}</strong>
+      </div>
+      <div class="topbar-actions">
+        <div class="topbar-status"><span class="status-dot"></span> System online</div>
+        <details class="header-account-menu">
+          <summary>
+            <span class="avatar header-avatar">{{ user.username[:1]|upper }}</span>
+            <span class="header-user"><strong>{{ user.username }}</strong><small>{% if user.role == 'admin' %}Administrator{% else %}Workshop user{% endif %}</small></span>
+            <span class="header-caret" aria-hidden="true">⌄</span>
+          </summary>
+          <div class="account-dropdown">
+            <a href="/profile"><span aria-hidden="true">♙</span> Profile</a>
+            <form method="post" action="/logout">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+              <button type="submit"><span aria-hidden="true">↪</span> Log out</button>
+            </form>
+          </div>
+        </details>
+      </div>
+    </header>
+  {% endif %}
+  <main class="{% if user %}container admin-content{% else %}container{% endif %}">
+    {% if message %}<div class="alert">{{ message }}</div>{% endif %}
+    {% block content %}{% endblock %}
+  </main>
+  {% if user %}</div>{% endif %}
+</body>
+</html>
